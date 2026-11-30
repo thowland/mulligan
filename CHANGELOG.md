@@ -2,6 +2,23 @@
 
 This file records every notable change to the project, one section per release. The ruleset has its own version, recorded in every package; changes to it are noted with the release that shipped them.
 
+## 0.3.0 — Tablet screenshots and package names (2026-11-30)
+
+This release gives tablet screenshots their own drop zone and lets the package carry the app's name. It ships ruleset 3.0.0, a major bump because the iPad 13" and both Android tablet presets moved out of the screenshots group into a new one; a session saved before the split is restored with the tablet group switched off, and its files and ticked presets are kept.
+
+### Added
+
+- An optional drop zone for tablet screenshots, with a switch to include it. Phone captures used to be enlarged to the tablet presets (1.71× for the iPad 13", 1.33× for the Android 10" tablet), which came out soft, because one screenshots group fed all six screenshot presets. The tablet group stays out of the previews, the findings and the package until a file is added to it or it is switched on (ruleset 3.0.0).
+- An App name box on the Package tab. The name starts the ZIP's file name, as in `carePlusAR-2026-11-19-1430.zip`, and so names the folder it unzips to; without one the file is still `mulligan-<date>-<time>.zip`. Capitals are kept, anything other than a letter or a digit becomes a hyphen, and the name is cut at 40 characters. It is saved with the session and removed by Clear session, and the layout inside the ZIP is unchanged.
+
+### Changed
+
+- Development dependencies are current, including jsdom 31, `@testing-library/jest-dom` 8 and Vitest 5.1.1, and zustand is at 5.1.0. The lockfile no longer resolves minimatch 10.2.6, which had a denial-of-service advisory (GHSA-g3hv-75wg-m249) and reached the project only through a lint plugin.
+
+### Fixed
+
+- The linear-time budget tests take their timeouts from the budgets they check, so a slow CI runner fails a test only when one call exceeds its own budget.
+
 ## 0.2.0 — iPhone screenshot sizes (2026-10-29)
 
 This release follows App Store Connect, which now takes iPhone screenshots for the 6.1" and 6.3" display slot at 1206 × 2622 or 1179 × 2556, so the 6.9" and 6.5" presets are replaced. It ships ruleset 2.0.0, a major bump because presets were removed; a saved session that had a removed preset selected loses that selection when it is restored.
